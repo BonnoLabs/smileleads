@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bonnolabs.github.io/smileleads/sitemap.xml
