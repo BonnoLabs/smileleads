@@ -343,7 +343,7 @@ footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:60px;colo
       <div class="card rv d2"><div class="icon">⚡</div><h3>High-converting landing pages</h3><p>Fast, mobile-first pages with 2-click booking. More appointments from the same budget.</p></div>
       <div class="card rv"><div class="icon">🤖</div><h3>WhatsApp & automatic follow-up</h3><p>Every enquiry gets an instant reply, with automatic appointment reminders — fewer no-shows.</p></div>
       <div class="card rv d1"><div class="icon">📍</div><h3>Local SEO & Google Maps</h3><p>We optimize your Google profile so you rank high on the map and earn trust with real reviews.</p></div>
-      <div class="card rv d2"><div class="icon">📊</div><h3>Clear weekly reports</h3><p>See exactly how many patients came in, what each one cost and how much profit every euro invested brought back.</p></div>
+      <div class="card rv d2"><div class="icon">📊</div><h3>Clear weekly reports</h3><p>See exactly how many patients came in, what each one cost and how much profit every dollar invested brought back.</p></div>
     </div>
   </div>
 </section>
@@ -375,16 +375,16 @@ footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:60px;colo
     </div>
     <div class="calc rv">
       <div class="calc-in">
-        <div class="field"><label>Monthly ad budget <b id="vBudget"></b></label><input type="range" id="budget" min="300" max="10000" step="100" value="1500"></div>
-        <div class="field"><label>Average treatment value <b id="vValue"></b></label><input type="range" id="value" min="50" max="3000" step="50" value="600"></div>
-        <div class="field"><label>Cost per lead <b id="vCpl"></b></label><input type="range" id="cpl" min="5" max="60" step="1" value="15"></div>
+        <div class="field"><label>Monthly ad budget <b id="vBudget"></b></label><input type="range" id="budget" min="500" max="20000" step="100" value="3000"></div>
+        <div class="field"><label>Average treatment value <b id="vValue"></b></label><input type="range" id="value" min="100" max="8000" step="50" value="1500"></div>
+        <div class="field"><label>Cost per lead <b id="vCpl"></b></label><input type="range" id="cpl" min="10" max="200" step="1" value="60"></div>
         <div class="field"><label>Leads that become patients <b id="vConv"></b></label><input type="range" id="conv" min="5" max="60" step="1" value="25"></div>
       </div>
       <div class="calc-out">
         <div class="out-row"><span>Leads per month</span><b id="oLeads">0</b></div>
         <div class="out-row"><span>New patients</span><b id="oPatients">0</b></div>
         <div class="out-row"><span>Return on investment (ROI)</span><b id="oRoi">0%</b></div>
-        <div class="out-total"><span>New monthly revenue</span><b class="grad" id="oRevenue">€0</b></div>
+        <div class="out-total"><span>New monthly revenue</span><b class="grad" id="oRevenue">$0</b></div>
         <p class="calc-note">Illustrative estimate based on the values you choose; not a promise of results.</p>
       </div>
     </div>
@@ -441,7 +441,7 @@ footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:60px;colo
       <form id="form">
         <div class="row2"><input required name="name" placeholder="Your name"><input required name="clinic" placeholder="Clinic name"></div>
         <div class="row2"><input required name="phone" type="tel" placeholder="Phone / WhatsApp"><input name="city" placeholder="City"></div>
-        <select name="budget"><option value="">Monthly ad budget</option><option>Under €500</option><option>€500 – €1,500</option><option>€1,500 – €5,000</option><option>Over €5,000</option></select>
+        <select name="budget"><option value="">Monthly ad budget</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>Over $5,000</option></select>
         <textarea name="message" placeholder="Which treatments do you want to promote? (implants, veneers, orthodontics...)"></textarea>
         <button class="btn btn-main" type="submit" style="justify-content:center">I want my free consultation →</button>
         <div class="form-msg" id="formMsg"></div>
@@ -541,7 +541,7 @@ if (!reduce) setInterval(() => {
 }, 3200);
 
 // calculator
-const eur = n => '€' + Math.round(n).toLocaleString('en-US');
+const eur = n => '$' + Math.round(n).toLocaleString('en-US');
 function calc() {
   const B = +$('#budget').value, V = +$('#value').value, C = +$('#cpl').value, R = +$('#conv').value / 100;
   $('#vBudget').textContent = eur(B); $('#vValue').textContent = eur(V); $('#vCpl').textContent = eur(C); $('#vConv').textContent = Math.round(R * 100) + '%';
