@@ -3,449 +3,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmileLeads — Ads for Dental Clinics</title>
-<meta name="description" content="SmileLeads: Google, Meta and TikTok ads built exclusively for dental clinics. More patients, more bookings, more profit.">
-<meta property="og:title" content="SmileLeads — Ads for Dental Clinics">
-<meta property="og:description" content="We fill your dental clinic's calendar with new patients. Up to +1000% profit growth within 12 months.*">
-<meta name="theme-color" content="#050b14">
+<title>SmileLeads — More patients for your dental clinic</title>
+<meta name="description" content="SmileLeads runs Google, Facebook, Instagram and TikTok ads for dental clinics in the USA. We bring new patients; you treat them. Free consultation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmileLeads — More patients for your dental clinic">
+<meta property="og:description" content="Ads built only for dental clinics. Up to +1000% profit growth within 12 months.* Free consultation.">
+<meta property="og:url" content="https://bonnolabs.github.io/smileleads/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://bonnolabs.github.io/smileleads/">
+<meta name="theme-color" content="#060d18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2337f2c4'/%3E%3Cstop offset='1' stop-color='%234f8bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M20 6c-8 0-14 6-14 15 0 7 3 11 5 17 2 7 3 20 9 20 5 0 5-12 8-17 1-2 2-3 4-3s3 1 4 3c3 5 3 17 8 17 6 0 7-13 9-20 2-6 5-10 5-17 0-9-6-15-14-15-5 0-8 3-12 3S25 6 20 6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ---------- tokens ---------- */
 :root{
-  --bg:#050b14; --bg2:#0a1424; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
-  --text:#eaf2ff; --muted:#9aabc4; --mint:#37f2c4; --blue:#4f8bff; --pink:#ff5fa2; --gold:#ffd166;
-  --grad:linear-gradient(120deg,var(--mint),var(--blue) 55%,var(--pink));
-  --r:22px;
+  --ink:#060d18;        /* page */
+  --deep:#0b1626;       /* raised surface */
+  --panel:#101e33;      /* cards, inputs */
+  --line:rgba(190,215,255,.13);
+  --text:#eef4ff;
+  --muted:#a6b5cc;      /* 8.6:1 on ink */
+  --soft:#8fa0bb;       /* 6.6:1 on ink, fine print */
+  --mint:#37f2c4; --blue:#4f8bff; --pink:#ff5fa2;
+  --grad:linear-gradient(110deg,var(--mint),var(--blue) 55%,var(--pink));
+  --r-lg:28px; --r-md:18px; --r-sm:12px;
+  --display:Sora,Inter,system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --step--1:.875rem; --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:clamp(1.9rem,3.6vw,2.6rem); --step-4:clamp(2.5rem,4.6vw,3.6rem);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92vw);margin:0 auto}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:var(--step-0);line-height:1.6;background:var(--ink);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.022em;font-weight:700}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.skip{position:fixed;left:12px;top:-80px;z-index:200;background:var(--mint);color:#03131c;font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
 
-/* background */
-.bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
-.orb.a{width:520px;height:520px;background:#1fd6a8;top:-160px;left:-120px}
-.orb.b{width:600px;height:600px;background:#2f5bff;top:20%;right:-220px;animation-delay:-6s}
-.orb.c{width:420px;height:420px;background:#ff3d8b;bottom:-160px;left:30%;opacity:.25;animation-delay:-12s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,40px) scale(1.08)}66%{transform:translate(-40px,60px) scale(.95)}}
-.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
-.cursor-glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;
-  background:radial-gradient(circle,rgba(55,242,196,.12),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+/* page glow: one soft field, not animated */
+body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:110vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 45% at 15% 20%,rgba(55,242,196,.16),transparent 70%),radial-gradient(40% 45% at 90% 10%,rgba(79,139,255,.2),transparent 70%),radial-gradient(35% 40% at 70% 70%,rgba(255,95,162,.09),transparent 70%)}
 
-/* nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,94vw);
-  display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 20px;border-radius:18px;
-  background:rgba(8,16,30,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);transition:.3s}
-nav.scrolled{background:rgba(8,16,30,.85);box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Sora;font-weight:800;font-size:1.2rem}
-.logo svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(55,242,196,.5))}
-.links{display:flex;gap:28px;font-size:.93rem;color:var(--muted)}
-.links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:.95rem;cursor:pointer;border:0;transition:transform .2s,box-shadow .3s;font-family:inherit}
-.btn-main{background:var(--grad);color:#04111c;box-shadow:0 8px 30px rgba(55,242,196,.25)}
-.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(79,139,255,.45)}
-.btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:600 1rem/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn-main{background:var(--grad);color:#03131c;box-shadow:0 10px 30px rgba(55,242,196,.22)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(79,139,255,.35)}
+.btn-line{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn-line:hover{background:rgba(255,255,255,.05)}
+.btn:focus-visible{border-radius:14px}
 
-/* hero */
-.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:140px 0 80px}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(55,242,196,.08);border:1px solid rgba(55,242,196,.25);font-size:.85rem;color:#bff8e8;margin-bottom:26px}
-.pill b{background:var(--mint);color:#04111c;border-radius:99px;padding:2px 9px;font-size:.75rem}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(55,242,196,.7);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(55,242,196,0)}100%{box-shadow:0 0 0 0 rgba(55,242,196,0)}}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:800;margin-bottom:22px}
-.hero h1 .big{display:block;font-size:1.25em;background:linear-gradient(100deg,#fff 0%,var(--mint) 30%,var(--blue) 60%,var(--pink) 90%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:200% center}}
-.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:34px}
-.hero p.lead strong{color:var(--text)}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap}
-.trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
-.trust div{font-size:.85rem;color:var(--muted)}
-.trust b{display:block;font-family:Sora;font-size:1.5rem;color:var(--text)}
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(6,13,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:72px}
+.nav .logo{margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 1.2rem var(--display);letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;gap:6px;margin-right:auto}
+.menu a{padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.97rem}
+.menu a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:.95rem}
 
-/* dashboard */
-.dash-wrap{position:relative;perspective:1400px}
-.dash{position:relative;border-radius:26px;padding:22px;background:linear-gradient(160deg,rgba(20,34,58,.9),rgba(9,17,31,.92));border:1px solid var(--line);
-  box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);transform:rotateY(-10deg) rotateX(6deg);transition:transform .2s ease-out;transform-style:preserve-3d}
-.dash::before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
-.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.dash-top .t{font-family:Sora;font-weight:700}
-.live{font-size:.75rem;color:var(--mint);display:flex;align-items:center;gap:7px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px}
-.kpi span{font-size:.72rem;color:var(--muted)}
-.kpi b{display:block;font-family:Sora;font-size:1.35rem}
-.kpi i{font-style:normal;font-size:.72rem;color:var(--mint)}
-.chart{height:170px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);position:relative;overflow:hidden}
-.chart svg{width:100%;height:100%;display:block}
-.toast{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(12,22,40,.92);backdrop-filter:blur(10px);
-  border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:.85rem;transform:translateZ(60px);animation:bob 5s ease-in-out infinite}
-.toast .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem}
-.toast small{display:block;color:var(--muted);font-size:.72rem}
-.toast.t1{top:-28px;left:-34px}
-.toast.t1 .ic{background:rgba(55,242,196,.15)}
-.toast.t2{bottom:-30px;right:-24px;animation-delay:-2.5s}
-.toast.t2 .ic{background:rgba(255,95,162,.15)}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.swap{transition:opacity .4s}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;padding:48px 0 80px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#c9fbee;font-size:.95rem;margin-bottom:22px}
+.kicker svg{width:20px;height:20px}
+.hero h1{font-size:var(--step-4);font-weight:800;margin-bottom:20px}
+.hero h1 .big{display:block;white-space:nowrap}
+.hero h1 sup{font-size:.35em;color:var(--muted);vertical-align:super;margin-left:2px}
+.lead{font-size:var(--step-1);color:var(--muted);max-width:34ch;margin-bottom:30px;line-height:1.5}
+.lead strong{color:var(--text);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.reassure{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:.95rem;list-style:none}
+.reassure li{display:flex;align-items:center;gap:8px}
+.reassure svg{width:18px;height:18px;flex:none;color:var(--mint)}
 
-/* marquee */
-.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.02);overflow:hidden;padding:20px 0}
-.track{display:flex;gap:56px;width:max-content;animation:scroll 32s linear infinite}
-.track span{font-family:Sora;font-weight:600;font-size:1.1rem;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:56px}
-.track span::after{content:"✦";color:var(--mint)}
-@keyframes scroll{to{transform:translateX(-50%)}}
+/* standout: the appointment book */
+.book{position:relative;border-radius:var(--r-lg);background:linear-gradient(170deg,#12233c,#0b1626 60%);border:1px solid var(--line);padding:22px;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.book::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--grad);opacity:.5;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.book-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.book-head h2{font-size:1.1rem;font-weight:700}
+.book-head p{font-size:.85rem;color:var(--soft)}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.seg button{font:600 .9rem var(--body);color:var(--muted);background:none;border:0;padding:9px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--text);color:#06101d}
+.days{display:grid;grid-template-columns:44px repeat(5,1fr);gap:6px;font-size:.78rem}
+.days .dh{text-align:center;color:var(--muted);font-weight:600;padding-bottom:4px}
+.days .t{color:var(--soft);text-align:right;padding-right:4px;line-height:30px}
+.slot{height:30px;border-radius:8px;background:rgba(255,255,255,.035);border:1px dashed rgba(190,215,255,.12);position:relative;overflow:hidden}
+.slot span{position:absolute;inset:0;display:flex;align-items:center;padding:0 7px;border-radius:7px;font-weight:600;font-size:.72rem;color:#03131c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transform:scale(.6);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.slot.on{border-style:solid;border-color:transparent}
+.slot.on span{transform:none;opacity:1}
+.c-imp span{background:#37f2c4}.c-ven span{background:#7fb0ff}.c-whi span{background:#ffffff}.c-ort span{background:#ff8fbf}.c-chk span{background:#b9c7dc}
+.book-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.book-foot b{font:800 1.9rem var(--display)}
+.book-foot small{color:var(--soft);font-size:.8rem;max-width:26ch;text-align:right}
 
-/* sections */
-section{padding:120px 0}
-.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:600;margin-bottom:14px}
-.sec-head{max-width:720px;margin-bottom:60px}
-.sec-head h2{font-size:clamp(2rem,4vw,3.1rem);margin-bottom:16px}
-.sec-head p{color:var(--muted);font-size:1.08rem}
-.center{text-align:center;margin-inline:auto}
+/* ---------- sections ---------- */
+section{padding:96px 0;scroll-margin-top:72px}
+.head{max-width:640px;margin-bottom:44px}
+.head.c{margin-inline:auto;text-align:center}
+.head h2{font-size:var(--step-3);margin-bottom:14px}
+.head p{color:var(--muted);font-size:1.08rem}
+.q{display:block;font:600 .98rem var(--body);color:var(--mint);margin-bottom:10px;letter-spacing:0}
 
-/* 1000 */
-.mega{position:relative;border-radius:36px;padding:80px 40px;text-align:center;overflow:hidden;border:1px solid var(--line);
-  background:radial-gradient(ellipse at 50% 120%,rgba(79,139,255,.35),transparent 60%),radial-gradient(ellipse at 50% -20%,rgba(55,242,196,.25),transparent 60%),var(--bg2)}
-.mega .num{font-family:Sora;font-weight:800;font-size:clamp(5rem,17vw,13rem);line-height:.95;letter-spacing:-.05em;
-  background:linear-gradient(180deg,#fff 10%,var(--mint) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 50px rgba(55,242,196,.35))}
-.mega h2{font-size:clamp(1.6rem,3.4vw,2.6rem);margin:16px 0}
-.mega p{color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:1.08rem}
-.mega .fine{font-size:.78rem;color:#7083a0;margin-top:28px;margin-bottom:0}
-.rays{position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 110%,transparent 0 10deg,rgba(255,255,255,.04) 12deg,transparent 14deg 30deg,rgba(255,255,255,.04) 32deg,transparent 34deg);animation:spin 40s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* what you get */
+.get{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.get li{list-style:none;background:var(--ink);padding:30px 26px}
+.get svg{width:30px;height:30px;color:var(--mint);margin-bottom:18px}
+.get h3{font-size:1.12rem;margin-bottom:8px}
+.get p{color:var(--muted);font-size:.97rem}
 
-/* services */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{position:relative;padding:32px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .3s,border-color .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(55,242,196,.13),transparent 45%);opacity:0;transition:opacity .3s}
-.card:hover{transform:translateY(-6px);border-color:rgba(55,242,196,.35)}
-.card:hover::before{opacity:1}
-.card .icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:22px;background:linear-gradient(135deg,rgba(55,242,196,.18),rgba(79,139,255,.18));border:1px solid var(--line)}
-.card h3{font-size:1.25rem;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.96rem}
+/* how it works: real sequence, so numbered */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s;list-style:none}
+.steps li{position:relative;padding:30px;border-radius:var(--r-md);background:var(--deep);border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:20px;
+  font:800 1.1rem var(--display);color:#03131c;background:var(--grad)}
+.steps h3{font-size:1.2rem;margin-bottom:8px}
+.steps p{color:var(--muted)}
+.steps .when{display:inline-block;margin-top:14px;font-size:.88rem;font-weight:600;color:var(--text);background:rgba(55,242,196,.1);border:1px solid rgba(55,242,196,.25);padding:4px 10px;border-radius:99px}
 
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
-.steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--mint),var(--blue),var(--pink));opacity:.4}
-.step{position:relative;text-align:center;padding:0 10px}
-.step .n{width:68px;height:68px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:.95rem;background:var(--bg);border:2px solid var(--mint);box-shadow:0 0 30px rgba(55,242,196,.3);position:relative;z-index:1}
-.step .day{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:600}
-.step h3{font-size:1.15rem;margin:8px 0}
-.step p{color:var(--muted);font-size:.93rem}
+/* promise band */
+.promise{position:relative;border-radius:36px;overflow:hidden;padding:72px 40px;text-align:center;border:1px solid var(--line);
+  background:radial-gradient(60% 80% at 50% 120%,rgba(79,139,255,.35),transparent 70%),radial-gradient(50% 70% at 50% -20%,rgba(55,242,196,.22),transparent 70%),var(--deep)}
+.promise .num{font:800 clamp(4.2rem,15vw,11rem)/.95 var(--display);letter-spacing:-.05em;background:linear-gradient(180deg,#fff 15%,var(--mint) 60%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.promise h2{font-size:var(--step-2);max-width:28ch;margin:18px auto 14px}
+.promise p{color:var(--muted);max-width:56ch;margin:0 auto 28px}
+.promise .fine{font-size:.86rem;color:var(--soft);margin:26px auto 0;max-width:60ch}
 
-/* calc */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.calc-in{padding:48px}
-.calc-out{padding:48px;background:linear-gradient(150deg,rgba(55,242,196,.12),rgba(79,139,255,.14) 60%,rgba(255,95,162,.1));display:flex;flex-direction:column;justify-content:center}
-.field{margin-bottom:28px}
-.field label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-bottom:12px}
-.field label b{color:var(--text);font-family:Sora}
-input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:9px;background:rgba(255,255,255,.1);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--mint);cursor:pointer;box-shadow:0 0 0 6px rgba(55,242,196,.2)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--mint);cursor:pointer}
-.out-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-.out-row span{color:var(--muted)}
-.out-row b{font-family:Sora;font-size:1.5rem}
-.out-total{margin-top:24px}
-.out-total span{color:var(--muted);font-size:.9rem}
-.out-total b{display:block;font-family:Sora;font-size:clamp(2.4rem,5vw,3.4rem);font-weight:800}
-.calc-note{font-size:.75rem;color:#7083a0;margin-top:16px}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.1fr .9fr;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--deep)}
+.calc-in{padding:40px}
+.calc-out{padding:40px;background:linear-gradient(160deg,rgba(55,242,196,.12),rgba(79,139,255,.14) 60%,rgba(255,95,162,.1));display:flex;flex-direction:column;gap:6px}
+.fld{margin-bottom:30px}
+.fld:last-child{margin-bottom:0}
+.fld-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.fld label,.fld legend{font-weight:600}
+.fld .hint{display:block;font-size:.88rem;color:var(--soft);font-weight:400}
+.fld output{font:700 1.25rem var(--display);white-space:nowrap}
+.stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:1.4rem;line-height:1;cursor:pointer}
+.stepper button:hover{border-color:rgba(55,242,196,.5)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;cursor:pointer;touch-action:pan-y;background:
+  linear-gradient(90deg,var(--mint),var(--blue)) 0 50%/var(--p,50%) 6px no-repeat,linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)) 0 50%/100% 6px no-repeat}
+input[type=range]::-moz-range-track{background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--mint);border:4px solid #06101d;box-shadow:0 0 0 2px var(--mint)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--mint);border:4px solid #06101d;box-shadow:0 0 0 2px var(--mint)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--mint),0 0 0 8px rgba(55,242,196,.35)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--mint),0 0 0 8px rgba(55,242,196,.35)}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:.95rem;font-weight:500;color:var(--muted);cursor:pointer}
+.chips input:checked+span{background:var(--text);color:#06101d;border-color:var(--text);font-weight:600}
+.chips input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.res{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.res span{color:var(--muted)}
+.res b{font:700 1.45rem var(--display)}
+.res-total{padding-top:18px}
+.res-total span{color:var(--muted);font-size:.95rem}
+.res-total b{display:block;font:800 clamp(2.4rem,5vw,3.2rem) var(--display)}
+.calc-out .note{font-size:.86rem;color:var(--soft);margin-top:10px}
+.calc-out .btn{margin-top:18px;align-self:flex-start}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{padding:36px;border-radius:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-.plan.hot{background:linear-gradient(170deg,rgba(55,242,196,.14),rgba(79,139,255,.1));border-color:rgba(55,242,196,.45);transform:scale(1.04);box-shadow:0 30px 80px rgba(55,242,196,.12);position:relative}
-.plan.hot .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#04111c;font-weight:700;font-size:.75rem;padding:5px 14px;border-radius:99px;white-space:nowrap}
-.plan h3{font-size:1.35rem}
-.plan .sub{color:var(--muted);font-size:.92rem;margin:6px 0 24px}
-.plan ul{list-style:none;margin-bottom:30px;flex:1}
-.plan li{padding:9px 0 9px 30px;position:relative;font-size:.95rem;border-bottom:1px dashed var(--line)}
-.plan li::before{content:"✓";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:rgba(55,242,196,.15);color:var(--mint);font-size:.72rem;display:grid;place-items:center;font-weight:700}
-.plan .btn{justify-content:center}
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+.cost div{padding:28px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--deep)}
+.cost h3{font-size:1.15rem;margin-bottom:8px}
+.cost p{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.plan{padding:32px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--deep);display:flex;flex-direction:column;height:100%}
+.plan.pick{border:1.5px solid rgba(55,242,196,.55);background:linear-gradient(170deg,rgba(55,242,196,.1),rgba(79,139,255,.08) 70%),var(--deep)}
+.plan .badge{align-self:flex-start;font-size:.85rem;font-weight:700;color:#03131c;background:var(--grad);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.plan h3{font-size:1.4rem}
+.plan .for{color:var(--muted);margin:6px 0 20px}
+.plan ul{list-style:none;margin-bottom:26px;flex:1}
+.plan li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.98rem}
+.plan li svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--mint)}
+.plan .price{font-size:.92rem;color:var(--soft);margin-bottom:14px}
 
 /* faq */
-.faq{max-width:820px;margin:0 auto}
-details{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:22px 26px;font-family:Sora;font-weight:600;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;color:var(--mint);transition:transform .3s;line-height:1}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 26px 22px;color:var(--muted)}
+.faq{max-width:780px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:600 1.1rem var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+  background:linear-gradient(var(--mint),var(--mint)) center/12px 2px no-repeat,linear-gradient(var(--mint),var(--mint)) center/2px 12px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 4px 24px;color:var(--muted);max-width:66ch}
 
 /* contact */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:60px;border-radius:36px;border:1px solid var(--line);
-  background:radial-gradient(ellipse at 0% 0%,rgba(55,242,196,.18),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(255,95,162,.15),transparent 55%),var(--bg2)}
-.contact h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
-.contact p{color:var(--muted)}
-.perks{list-style:none;margin-top:24px}
-.perks li{padding:6px 0;color:var(--text)}
-form{display:grid;gap:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input,select,textarea{width:100%;padding:15px 16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--text);font:inherit;font-size:.95rem;outline:none;transition:border-color .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--mint)}
-select option{background:#0a1424}
-textarea{min-height:100px;resize:vertical}
-.form-msg{font-size:.88rem;color:var(--mint);min-height:1.2em}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;padding:52px;border-radius:36px;border:1px solid var(--line);
+  background:radial-gradient(60% 70% at 0% 0%,rgba(55,242,196,.16),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(255,95,162,.12),transparent 70%),var(--deep)}
+.contact h2{font-size:var(--step-3);margin-bottom:14px}
+.contact > div > p{color:var(--muted)}
+.next{list-style:none;margin:26px 0;counter-reset:n}
+.next li{display:flex;gap:14px;padding:10px 0}
+.next li::before{counter-increment:n;content:counter(n);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--mint);color:var(--mint);font:700 .85rem var(--display)}
+.other{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.other a{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:600;text-decoration:none}
+.other a:hover{color:var(--mint)}
+.other svg{width:20px;height:20px;color:var(--mint)}
+form{display:grid;gap:16px;align-content:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f label{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px}
+.f label i{font-style:normal;color:var(--soft);font-weight:400}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);font:16px var(--body)}
+.f textarea{min-height:96px;resize:vertical}
+.f select option{background:#0b1626}
+.f input::placeholder,.f textarea::placeholder{color:#8293ae}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(55,242,196,.22)}
+.f input[aria-invalid="true"]{border-color:#ff8fa8}
+.err{display:block;color:#ffa3b8;font-size:.88rem;margin-top:6px;min-height:0}
+form .btn{width:100%}
+.form-msg{font-size:.95rem;color:var(--mint);min-height:1.4em}
+.privacy{font-size:.86rem;color:var(--soft)}
 
-footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:60px;color:var(--muted);font-size:.88rem}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.disclaimer{font-size:.76rem;color:#62738f;margin-top:22px;max-width:900px}
+footer{border-top:1px solid var(--line);padding:44px 0 120px;margin-top:40px;color:var(--muted);font-size:.95rem}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{color:var(--text)}
+.disclaimer{font-size:.86rem;color:var(--soft);margin-top:20px;max-width:90ch}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.burger{order:3;display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px}
+.legend{display:none;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.8rem;color:var(--muted);list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+/* mobile bar */
+.mbar{display:none}
 
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;padding-top:130px;text-align:left}
-  .dash{transform:none}
-  .toast.t1{left:-6px}.toast.t2{right:-6px}
-  .cards,.plans{grid-template-columns:1fr}
-  .plan.hot{transform:none}
-  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
-  .steps::before{display:none}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .burger{display:grid}
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:2px;padding:10px 16px 16px;background:rgba(6,13,24,.98);border-bottom:1px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{padding:14px 12px;font-size:1.05rem;color:var(--text)}
+  .hero{grid-template-columns:1fr;gap:40px;padding:36px 0 64px}
+  .lead{max-width:46ch}
+  .get{grid-template-columns:1fr 1fr}
+  .steps,.plans,.cost{grid-template-columns:1fr}
   .calc,.contact{grid-template-columns:1fr}
-  .contact{padding:36px 24px}
-  .calc-in,.calc-out{padding:32px 24px}
-  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,16,30,.97);border:1px solid var(--line);border-radius:18px;padding:10px}
-  .links.open{display:flex}
-  .links a{padding:14px 16px}
-  .burger{display:block}
-  nav .btn-main{display:none}
-  section{padding:90px 0}
+  .contact{padding:32px 22px;gap:32px}
+  section{padding:72px 0}
 }
-@media (max-width:560px){
-  .steps{grid-template-columns:1fr}
-  .row2{grid-template-columns:1fr}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpis .kpi:last-child{display:none}
-  .mega{padding:60px 20px}
+@media (max-width:640px){
+  .wrap{width:min(1160px,100% - 32px)}
+  .nav .btn{display:none}
+  .hero h1{font-size:clamp(2.3rem,10.4vw,2.9rem)}
+  .lead{font-size:1.1rem}
+  .actions .btn{width:100%}
+  .book{padding:16px}
+  .days{grid-template-columns:34px repeat(5,1fr);gap:4px}
+  .slot span{font-size:0;padding:0}
+  .legend{display:flex}
+  .book-foot{flex-direction:column;align-items:flex-start}
+  .book-foot small{text-align:left}
+  .get{grid-template-columns:1fr}
+  .calc-in,.calc-out{padding:26px 20px}
+  .calc-out .btn{width:100%}
+  .two{grid-template-columns:1fr}
+  .promise{padding:56px 20px;border-radius:28px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(6,13,24,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:translate .25s}
+  .mbar .btn{width:100%}
+  .mbar.hide{translate:0 110%}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<div class="bg-fx"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
-<div class="grid-bg"></div>
-<div class="cursor-glow" id="glow"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="nav">
-  <a href="#top" class="logo" aria-label="SmileLeads">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37f2c4"/><stop offset="1" stop-color="#4f8bff"/></linearGradient></defs><path fill="url(#lg)" d="M20 6c-8 0-14 6-14 15 0 7 3 11 5 17 2 7 3 20 9 20 5 0 5-12 8-17 1-2 2-3 4-3s3 1 4 3c3 5 3 17 8 17 6 0 7-13 9-20 2-6 5-10 5-17 0-9-6-15-14-15-5 0-8 3-12 3S25 6 20 6z"/><path d="M44 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></svg>
-    Smile<span class="grad">Leads</span>
-  </a>
-  <div class="links" id="links">
-    <a href="#results">Results</a>
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#plans">Plans</a>
-    <a href="#faq">FAQ</a>
-  </div>
-  <a href="#contact" class="btn btn-main">Free consultation →</a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37f2c4"/><stop offset="1" stop-color="#4f8bff"/></linearGradient>
+    <symbol id="tooth" viewBox="0 0 64 64"><path fill="url(#lg)" d="M20 6c-8 0-14 6-14 15 0 7 3 11 5 17 2 7 3 20 9 20 5 0 5-12 8-17 1-2 2-3 4-3s3 1 4 3c3 5 3 17 8 17 6 0 7-13 9-20 2-6 5-10 5-17 0-9-6-15-14-15-5 0-8 3-12 3S25 6 20 6z"/><path d="M44 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  </defs>
+</svg>
 
-<main id="top">
-<!-- HERO -->
-<header class="wrap hero">
-  <div>
-    <div class="pill rv"><span class="dot"></span><b>ONLY</b> for dental clinics</div>
-    <h1 class="rv d1">We take your clinic to up to
-      <span class="big">+1000% profit</span>
-      within 12 months.<sup style="font-size:.4em;color:var(--muted)">*</sup></h1>
-    <p class="lead rv d2">Ads on <strong>Google, Instagram, Facebook and TikTok</strong> built specifically for dentists. We bring you patients ready for implants, veneers, orthodontics and whitening — <strong>you just welcome them to the chair.</strong></p>
-    <div class="cta-row rv d3">
-      <a href="#contact" class="btn btn-main">Get your free consultation →</a>
-      <a href="#calculator" class="btn btn-ghost">Calculate your profit</a>
-    </div>
-    <div class="trust rv d3">
-      <div><b>12 months</b>growth plan</div>
-      <div><b>24/7</b>patients booking</div>
-      <div><b>100%</b>focused on dentists</div>
-    </div>
-  </div>
-
-  <div class="dash-wrap rv d2">
-    <div class="dash" id="dash">
-      <div class="dash-top">
-        <div class="t">📈 Clinic Dashboard</div>
-        <div class="live"><span class="dot"></span> LIVE</div>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><span>New patients</span><b id="k1">0</b><i>▲ this year</i></div>
-        <div class="kpi"><span>Bookings</span><b id="k2">0</b><i>▲ from ads</i></div>
-        <div class="kpi"><span>Profit growth</span><b id="k3">0%</b><i>▲ target</i></div>
-      </div>
-      <div class="chart">
-        <svg viewBox="0 0 400 170" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37f2c4" stop-opacity=".45"/><stop offset="1" stop-color="#37f2c4" stop-opacity="0"/></linearGradient>
-            <linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37f2c4"/><stop offset=".6" stop-color="#4f8bff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient>
-          </defs>
-          <path id="chartArea" fill="url(#area)"/>
-          <path id="chartLine" fill="none" stroke="url(#ln)" stroke-width="3" stroke-linecap="round"/>
-          <circle id="chartDot" r="5" fill="#fff"/>
-        </svg>
-      </div>
-      <div class="toast t1"><div class="ic">🦷</div><div><span class="swap" id="toastTxt">New booking: Implant</span><small class="swap" id="toastSub">2 minutes ago · Google Ads</small></div></div>
-      <div class="toast t2"><div class="ic">💬</div><div>New patient on WhatsApp<small>“Do you have a slot tomorrow?”</small></div></div>
-    </div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="SmileLeads home"><svg aria-hidden="true"><use href="#tooth"/></svg><span>Smile<span class="grad">Leads</span></span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="burgerIcon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#what">What we do</a>
+      <a href="#how">How it works</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="btn btn-main">Book a free consultation</a>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Landing Pages</span><span>WhatsApp Automation</span><span>Local SEO</span><span>Video Ads</span><span>Patient Reactivation</span>
-    <span>Google Ads</span><span>Meta Ads</span><span>TikTok Ads</span><span>Landing Pages</span><span>WhatsApp Automation</span><span>Local SEO</span><span>Video Ads</span><span>Patient Reactivation</span>
+<main id="main">
+<!-- ===== HERO ===== -->
+<div class="wrap hero" id="top">
+  <div>
+    <p class="kicker"><svg aria-hidden="true"><use href="#tooth"/></svg>Advertising for dental clinics only</p>
+    <h1>More patients in your chair. Up to <span class="big grad">+1000% profit</span> within 12 months.<sup><a href="#disclaimer" aria-label="See note on results">*</a></sup></h1>
+    <p class="lead">We run your ads on <strong>Google, Facebook, Instagram and TikTok</strong>, answer every new enquiry fast, and send you patients who want implants, veneers, aligners and whitening. <strong>You focus on treatment.</strong></p>
+    <div class="actions">
+      <a href="#contact" class="btn btn-main">Book a free consultation</a>
+      <a href="#calculator" class="btn btn-line">Estimate your growth</a>
+    </div>
+    <ul class="reassure">
+      <li><svg aria-hidden="true"><use href="#check"/></svg>Free 30-minute call</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>No long-term contract</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>Reply within 24 hours</li>
+    </ul>
   </div>
+
+  <figure class="book" aria-labelledby="bookTitle">
+    <div class="book-head">
+      <div>
+        <h2 id="bookTitle">Your appointment book</h2>
+        <p>Example week, one chair</p>
+      </div>
+      <div class="seg" role="group" aria-label="Show example week">
+        <button type="button" id="bNow" aria-pressed="true">Today</button>
+        <button type="button" id="bGoal" aria-pressed="false">12-month goal</button>
+      </div>
+    </div>
+    <div class="days" id="days" aria-hidden="true"></div>
+    <ul class="legend" aria-hidden="true"><li><i style="background:#37f2c4"></i>Implant</li><li><i style="background:#7fb0ff"></i>Veneers</li><li><i style="background:#fff"></i>Whitening</li><li><i style="background:#ff8fbf"></i>Aligners</li><li><i style="background:#b9c7dc"></i>Check-up</li></ul>
+    <figcaption class="book-foot">
+      <div><b id="bookCount">0</b> <span style="color:var(--muted)">booked visits</span></div>
+      <small>Illustration only, not real client data.</small>
+    </figcaption>
+  </figure>
 </div>
 
-<!-- 1000% -->
-<section id="results">
+<!-- ===== WHAT WE DO ===== -->
+<section id="what">
   <div class="wrap">
-    <div class="mega rv">
-      <div class="rays"></div>
-      <div class="eyebrow" style="position:relative">Our promise</div>
-      <div class="num" id="mega">0%</div>
-      <h2 style="position:relative">We are able to take your company<br>to up to <span class="grad">1000% profit growth</span> within 12 months.</h2>
-      <p style="position:relative">We combine targeted ads, pages that turn clicks into bookings, and automatic follow-up with every patient — so no call and no message ever gets lost again.</p>
-      <a href="#contact" class="btn btn-main" style="position:relative">I want this growth →</a>
-      <p class="fine" style="position:relative">* 1000% is the maximum result we aim for. Results vary by clinic, city, ad budget and clinic capacity; this is not a guarantee.</p>
+    <div class="head">
+      <span class="q">What do you do?</span>
+      <h2>We bring new patients. You treat them.</h2>
+      <p>One team handles everything between “someone needs a dentist” and “they're sitting in your chair”.</p>
+    </div>
+    <ul class="get">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>
+        <h3>Ads people see</h3>
+        <p>Google search, Maps, Facebook, Instagram and TikTok ads for the treatments you want more of.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 4h16v12H8l-4 4z"/></svg>
+        <h3>Fast replies</h3>
+        <p>Every enquiry gets an answer in minutes by WhatsApp, text or email, plus reminders that cut no-shows.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 10h16M9 3v4M15 3v4"/></svg>
+        <h3>Easy booking</h3>
+        <p>Simple, fast pages for each treatment, so a visitor can book in two taps from their phone.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>
+        <h3>Clear reports</h3>
+        <p>A short weekly report: how many patients came, what each one cost, and what you earned back.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="q">How does it work?</span>
+      <h2>Three steps. You only do the first one.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Free consultation</h3><p>A 30-minute call. We look at your clinic, your city and the treatments you want to grow, and give you an honest forecast.</p><span class="when">This week</span></li>
+      <li><h3>We launch</h3><p>We build your ads, booking pages and auto-replies. You approve them, and they go live.</p><span class="when">Within 2 weeks</span></li>
+      <li><h3>We grow it for 12 months</h3><p>Each month we cut what doesn't work, put more budget behind what does, and lower your cost per patient.</p><span class="when">Months 1–12</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== PROMISE ===== -->
+<section id="results" style="padding-top:0">
+  <div class="wrap">
+    <div class="promise">
+      <div class="num" aria-hidden="true">+1000%</div>
+      <h2>Our goal: up to 1000% profit growth for your clinic within 12 months.<a href="#disclaimer" class="grad" aria-label="See note on results" style="text-decoration:none">*</a></h2>
+      <p>Targeted ads, pages that turn visits into bookings, and fast follow-up with every patient. No call or message gets lost.</p>
+      <a href="#contact" class="btn btn-main">Book a free consultation</a>
+      <p class="fine">* 1000% is the highest result we aim for, not a guarantee. Results depend on your city, ad budget, prices and how many patients your clinic can take.</p>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">What we do</div>
-      <h2>A complete machine for <span class="grad">new patients</span></h2>
-      <p>We don't sell “clicks”. We build the whole journey: from the first ad to the patient sitting in your chair.</p>
-    </div>
-    <div class="cards">
-      <div class="card rv"><div class="icon">🎯</div><h3>Google Ads for dentists</h3><p>We show up when someone searches “dentist near me”, “dental implant cost” or “teeth whitening” in your city.</p></div>
-      <div class="card rv d1"><div class="icon">📱</div><h3>Instagram, Facebook & TikTok</h3><p>Before/after videos, seasonal offers and campaigns that make your clinic the first name people remember.</p></div>
-      <div class="card rv d2"><div class="icon">⚡</div><h3>High-converting landing pages</h3><p>Fast, mobile-first pages with 2-click booking. More appointments from the same budget.</p></div>
-      <div class="card rv"><div class="icon">🤖</div><h3>WhatsApp & automatic follow-up</h3><p>Every enquiry gets an instant reply, with automatic appointment reminders — fewer no-shows.</p></div>
-      <div class="card rv d1"><div class="icon">📍</div><h3>Local SEO & Google Maps</h3><p>We optimize your Google profile so you rank high on the map and earn trust with real reviews.</p></div>
-      <div class="card rv d2"><div class="icon">📊</div><h3>Clear weekly reports</h3><p>See exactly how many patients came in, what each one cost and how much profit every dollar invested brought back.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <div class="eyebrow">12 months</div>
-      <h2>From first lead to a <span class="grad">fully booked practice</span></h2>
-      <p>A 12-month plan: first enquiries in the first weeks, then steady growth month after month.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><div class="n">M1</div><div class="day">Month 1</div><h3>Launch</h3><p>We analyze your clinic, build the ads, booking page and automation, and bring your first new patients.</p></div>
-      <div class="step rv d1"><div class="n">M2–3</div><div class="day">Months 2–3</div><h3>Optimize</h3><p>We test every day, cut what doesn't work and lower your cost per patient.</p></div>
-      <div class="step rv d2"><div class="n">M4–6</div><div class="day">Months 4–6</div><h3>Scale</h3><p>More treatments, more channels and more budget behind the winning campaigns.</p></div>
-      <div class="step rv d3"><div class="n">M7–12</div><div class="day">Months 7–12</div><h3>Dominate</h3><p>Reviews, returning patients and reactivation campaigns make you the top clinic in your area.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
+<!-- ===== CALCULATOR ===== -->
 <section id="calculator">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">Calculator</div>
-      <h2>How much could your clinic <span class="grad">earn</span>?</h2>
-      <p>Move the sliders and see an instant estimate.</p>
+    <div class="head">
+      <span class="q">What could I earn?</span>
+      <h2>Estimate your new monthly revenue</h2>
+      <p>Pick a treatment and a budget. You'll see a rough estimate straight away.</p>
     </div>
-    <div class="calc rv">
+    <div class="calc">
       <div class="calc-in">
-        <div class="field"><label>Monthly ad budget <b id="vBudget"></b></label><input type="range" id="budget" min="500" max="20000" step="100" value="3000"></div>
-        <div class="field"><label>Average treatment value <b id="vValue"></b></label><input type="range" id="value" min="100" max="8000" step="50" value="1500"></div>
-        <div class="field"><label>Cost per lead <b id="vCpl"></b></label><input type="range" id="cpl" min="10" max="200" step="1" value="60"></div>
-        <div class="field"><label>Leads that become patients <b id="vConv"></b></label><input type="range" id="conv" min="5" max="60" step="1" value="25"></div>
+        <fieldset class="fld">
+          <legend>Main treatment to promote</legend>
+          <div class="chips" id="treat" style="margin-top:12px">
+            <label><input type="radio" name="t" value="250"><span>Check-ups</span></label>
+            <label><input type="radio" name="t" value="600"><span>Whitening</span></label>
+            <label><input type="radio" name="t" value="1500" checked><span>Veneers</span></label>
+            <label><input type="radio" name="t" value="4000"><span>Implants</span></label>
+            <label><input type="radio" name="t" value="5000"><span>Aligners</span></label>
+          </div>
+          <span class="hint" style="margin-top:10px">Average value per patient: <b id="tv" style="color:var(--text)"></b> (you can change it below)</span>
+        </fieldset>
+
+        <div class="fld">
+          <div class="fld-top"><label for="budget">Monthly ad budget<span class="hint">Paid to Google/Meta, not to us</span></label><output for="budget" id="oBudget"></output></div>
+          <div class="stepper"><button type="button" data-for="budget" data-d="-1" aria-label="Lower budget">−</button><input type="range" id="budget" min="500" max="20000" step="250" value="3000"><button type="button" data-for="budget" data-d="1" aria-label="Raise budget">+</button></div>
+        </div>
+
+        <div class="fld">
+          <div class="fld-top"><label for="value">Average value per patient<span class="hint">What one new patient spends</span></label><output for="value" id="oValue"></output></div>
+          <div class="stepper"><button type="button" data-for="value" data-d="-1" aria-label="Lower value">−</button><input type="range" id="value" min="100" max="8000" step="50" value="1500"><button type="button" data-for="value" data-d="1" aria-label="Raise value">+</button></div>
+        </div>
+
+        <details class="fld" style="margin-bottom:0">
+          <summary style="cursor:pointer;color:var(--muted);font-weight:600">Advanced: cost per enquiry and booking rate</summary>
+          <div style="margin-top:18px">
+            <div class="fld">
+              <div class="fld-top"><label for="cpl">Cost per enquiry</label><output for="cpl" id="oCpl"></output></div>
+              <div class="stepper"><button type="button" data-for="cpl" data-d="-1" aria-label="Lower cost per enquiry">−</button><input type="range" id="cpl" min="10" max="200" step="5" value="60"><button type="button" data-for="cpl" data-d="1" aria-label="Raise cost per enquiry">+</button></div>
+            </div>
+            <div class="fld">
+              <div class="fld-top"><label for="conv">Enquiries that become patients</label><output for="conv" id="oConv"></output></div>
+              <div class="stepper"><button type="button" data-for="conv" data-d="-1" aria-label="Lower booking rate">−</button><input type="range" id="conv" min="5" max="60" step="1" value="25"><button type="button" data-for="conv" data-d="1" aria-label="Raise booking rate">+</button></div>
+            </div>
+          </div>
+        </details>
       </div>
-      <div class="calc-out">
-        <div class="out-row"><span>Leads per month</span><b id="oLeads">0</b></div>
-        <div class="out-row"><span>New patients</span><b id="oPatients">0</b></div>
-        <div class="out-row"><span>Return on investment (ROI)</span><b id="oRoi">0%</b></div>
-        <div class="out-total"><span>New monthly revenue</span><b class="grad" id="oRevenue">$0</b></div>
-        <p class="calc-note">Illustrative estimate based on the values you choose; not a promise of results.</p>
+
+      <div class="calc-out" aria-live="polite">
+        <div class="res"><span>Enquiries per month</span><b id="rLeads">0</b></div>
+        <div class="res"><span>New patients per month</span><b id="rPatients">0</b></div>
+        <div class="res"><span>Return on ad spend</span><b id="rRoi">0%</b></div>
+        <div class="res-total"><span>Estimated new revenue per month</span><b class="grad" id="rRev">$0</b></div>
+        <p class="note">Rough estimate from the numbers you chose. Not a promise of results; your free consultation gives a forecast for your clinic.</p>
+        <a href="#contact" class="btn btn-main">Get my real forecast</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PLANS -->
-<section id="plans">
+<!-- ===== PRICING ===== -->
+<section id="pricing">
   <div class="wrap">
-    <div class="sec-head center rv">
-      <div class="eyebrow">Plans</div>
-      <h2>Choose your <span class="grad">growth pace</span></h2>
-      <p>Every plan is tailored to the size of your clinic. The exact offer is given after the free consultation.</p>
+    <div class="head c">
+      <span class="q">How much does it cost?</span>
+      <h2>Two simple costs. No surprises.</h2>
+    </div>
+    <div class="cost">
+      <div><h3>1. Your ad budget</h3><p>You choose it, and it goes straight to Google, Meta and TikTok. You can start small and raise it once you see patients coming in.</p></div>
+      <div><h3>2. Our monthly fee</h3><p>A fixed monthly fee for running everything. It depends on your plan and clinic size, and you get the exact number after the free consultation.</p></div>
     </div>
     <div class="plans">
-      <div class="plan rv"><h3>Start</h3><p class="sub">For clinics starting with ads</p>
-        <ul><li>1 ad platform</li><li>Booking landing page</li><li>Google profile optimization</li><li>Monthly report</li></ul>
-        <a href="#contact" class="btn btn-ghost">Request an offer</a></div>
-      <div class="plan hot rv d1"><span class="tag">⭐ MOST POPULAR</span><h3>Growth</h3><p class="sub">For clinics that want a full calendar</p>
-        <ul><li>Google + Meta Ads</li><li>Before/after video ads</li><li>Automatic WhatsApp + reminders</li><li>Landing page for every treatment</li><li>Weekly report + call</li></ul>
-        <a href="#contact" class="btn btn-main">Request an offer</a></div>
-      <div class="plan rv d2"><h3>Dominate</h3><p class="sub">For clinics with many chairs</p>
-        <ul><li>Google, Meta & TikTok Ads</li><li>Monthly video production</li><li>Patient reactivation campaigns</li><li>Full local SEO</li><li>Dedicated account manager</li></ul>
-        <a href="#contact" class="btn btn-ghost">Request an offer</a></div>
+      <div class="plan"><h3>Start</h3><p class="for">For clinics new to online ads</p>
+        <ul><li><svg aria-hidden="true"><use href="#check"/></svg>One ad platform</li><li><svg aria-hidden="true"><use href="#check"/></svg>Booking page</li><li><svg aria-hidden="true"><use href="#check"/></svg>Google Business Profile tune-up</li><li><svg aria-hidden="true"><use href="#check"/></svg>Monthly report</li></ul>
+        <p class="price">Price after consultation</p>
+        <a href="#contact" class="btn btn-line" data-plan="Start">Ask about Start</a></div>
+      <div class="plan pick"><span class="badge">Most chosen</span><h3>Growth</h3><p class="for">For clinics that want a full calendar</p>
+        <ul><li><svg aria-hidden="true"><use href="#check"/></svg>Google + Facebook/Instagram ads</li><li><svg aria-hidden="true"><use href="#check"/></svg>Before/after video ads</li><li><svg aria-hidden="true"><use href="#check"/></svg>Instant replies + reminders</li><li><svg aria-hidden="true"><use href="#check"/></svg>A page for each treatment</li><li><svg aria-hidden="true"><use href="#check"/></svg>Weekly report + call</li></ul>
+        <p class="price">Price after consultation</p>
+        <a href="#contact" class="btn btn-main" data-plan="Growth">Ask about Growth</a></div>
+      <div class="plan"><h3>Dominate</h3><p class="for">For clinics with several chairs</p>
+        <ul><li><svg aria-hidden="true"><use href="#check"/></svg>Google, Meta and TikTok ads</li><li><svg aria-hidden="true"><use href="#check"/></svg>Monthly video production</li><li><svg aria-hidden="true"><use href="#check"/></svg>Win-back campaigns for past patients</li><li><svg aria-hidden="true"><use href="#check"/></svg>Full local SEO</li><li><svg aria-hidden="true"><use href="#check"/></svg>Your own account manager</li></ul>
+        <p class="price">Price after consultation</p>
+        <a href="#contact" class="btn btn-line" data-plan="Dominate">Ask about Dominate</a></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- ===== FAQ ===== -->
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head center rv"><div class="eyebrow">FAQ</div><h2>Questions <span class="grad">dentists</span> ask us</h2></div>
-    <div class="faq rv">
-      <details><summary>How quickly will I see the first results?</summary><p>The first enquiries usually arrive within the first week after the ads go live. Our 12-month plan then keeps growth climbing month after month, with the biggest results coming from staying the full year.</p></details>
-      <details><summary>Is 1000% growth guaranteed?</summary><p>1000% is our maximum target. How much your clinic grows depends on your city, budget, treatment prices and how many patients you can take on. In the free consultation we give you a realistic forecast for your clinic.</p></details>
-      <details><summary>How much should I invest in ads?</summary><p>You can start with a small budget. Use the calculator above for an idea, and we'll recommend the right budget after our analysis.</p></details>
-      <details><summary>Do you only work with dental clinics?</summary><p>Yes. This lets us know every treatment, every patient question and what really works in dental advertising in detail.</p></details>
-      <details><summary>Why a 12-month plan?</summary><p>The first month brings leads; the following months are where campaigns get smarter, cost per patient drops and your clinic builds reviews and returning patients. That's why our plan is built for a full year.</p></details>
-      <details><summary>Do I have to sign a long-term contract?</summary><p>No. We believe in results — you stay because your clinic grows, not because you're locked in.</p></details>
+    <div class="head c"><span class="q">Questions</span><h2>What clinic owners ask us</h2></div>
+    <div class="faq">
+      <details><summary>Do I need to know anything about marketing?</summary><p>No. We set up and run everything. You approve the ads before they go live, then you just get a short report every week.</p></details>
+      <details><summary>How soon will new patients call?</summary><p>Most clinics get their first enquiries in the first week or two after the ads go live. Growth then builds month by month over the 12-month plan.</p></details>
+      <details><summary>Is the 1000% growth guaranteed?</summary><p>No. 1000% is the highest result we aim for. Your growth depends on your city, budget, prices and capacity. In the free consultation we give you a realistic forecast for your clinic.</p></details>
+      <details><summary>How much should I spend on ads?</summary><p>You can start small. Try the calculator above for an idea, and we'll recommend a budget after looking at your clinic and area.</p></details>
+      <details><summary>Am I locked into a contract?</summary><p>No long-term contract. You stay because your clinic grows.</p></details>
+      <details><summary>Do you work with other businesses too?</summary><p>No, only dental clinics. That's why we know which treatments, ads and messages work for dentists.</p></details>
+      <details><summary>Who owns the ad accounts?</summary><p>You do. The ad accounts and the data stay in your clinic's name, even if you stop working with us.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- ===== CONTACT ===== -->
 <section id="contact">
   <div class="wrap">
-    <div class="contact rv">
+    <div class="contact">
       <div>
-        <div class="eyebrow">Free consultation</div>
-        <h2>Ready for <span class="grad">more smiles</span> in the chair?</h2>
-        <p>Fill in the form and within 24 hours we'll contact you with a growth plan for your clinic — with no obligation.</p>
-        <ul class="perks"><li>✅ Free clinic analysis</li><li>✅ 12-month patient forecast</li><li>✅ Personalized ad plan</li></ul>
-        <p style="margin-top:22px">Prefer email? <a href="mailto:smileleads@hotmail.com" style="color:var(--mint);font-weight:600">smileleads@hotmail.com</a></p>
+        <span class="q">How do I start?</span>
+        <h2>Book your free consultation</h2>
+        <p>Send the form. Here's what happens next:</p>
+        <ol class="next">
+          <li>We reply within 24 hours to pick a time.</li>
+          <li>We talk for 30 minutes about your clinic and goals.</li>
+          <li>You get a 12-month growth plan and a price, with no obligation.</li>
+        </ol>
+        <div class="other">
+          <a href="mailto:smileleads@hotmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>smileleads@hotmail.com</a>
+          <a href="https://www.facebook.com/smileleadsusa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.8.4-1.2 1.3-1.2H17V2.2C16.4 2.1 15.4 2 14.4 2 11.9 2 10.5 3.4 10.5 6v2H8v3.2h2.5V22H14v-10.8h2.6L17 8z"/></svg>Message us on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
       </div>
-      <form id="form">
-        <div class="row2"><input required name="name" placeholder="Your name"><input required name="clinic" placeholder="Clinic name"></div>
-        <div class="row2"><input required name="phone" type="tel" placeholder="Phone / WhatsApp"><input name="city" placeholder="City"></div>
-        <select name="budget"><option value="">Monthly ad budget</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>Over $5,000</option></select>
-        <textarea name="message" placeholder="Which treatments do you want to promote? (implants, veneers, orthodontics...)"></textarea>
-        <button class="btn btn-main" type="submit" style="justify-content:center">I want my free consultation →</button>
-        <div class="form-msg" id="formMsg"></div>
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="f"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required aria-describedby="eName"><span class="err" id="eName"></span></div>
+          <div class="f"><label for="fClinic">Clinic name</label><input id="fClinic" name="clinic" autocomplete="organization" required aria-describedby="eClinic"><span class="err" id="eClinic"></span></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="ePhone"><span class="err" id="ePhone"></span></div>
+          <div class="f"><label for="fCity">City and state <i>(optional)</i></label><input id="fCity" name="city" autocomplete="address-level2"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="fPlan">Plan you're interested in <i>(optional)</i></label>
+            <select id="fPlan" name="plan"><option value="">Not sure yet</option><option>Start</option><option>Growth</option><option>Dominate</option></select></div>
+          <div class="f"><label for="fBudget">Monthly ad budget <i>(optional)</i></label>
+            <select id="fBudget" name="budget"><option value="">Not sure yet</option><option>Under $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $7,500</option><option>Over $7,500</option></select></div>
+        </div>
+        <div class="f"><label for="fMsg">Which treatments do you want more of? <i>(optional)</i></label><textarea id="fMsg" name="message" placeholder="For example: implants and veneers"></textarea></div>
+        <button class="btn btn-main" type="submit">Send request</button>
+        <p class="privacy">This opens your email app with your details filled in, ready to send to smileleads@hotmail.com.</p>
+        <p class="form-msg" id="formMsg" role="status"></p>
       </form>
     </div>
   </div>
@@ -455,111 +561,114 @@ footer{padding:50px 0 40px;border-top:1px solid var(--line);margin-top:60px;colo
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#top" class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="url(#lg)" d="M20 6c-8 0-14 6-14 15 0 7 3 11 5 17 2 7 3 20 9 20 5 0 5-12 8-17 1-2 2-3 4-3s3 1 4 3c3 5 3 17 8 17 6 0 7-13 9-20 2-6 5-10 5-17 0-9-6-15-14-15-5 0-8 3-12 3S25 6 20 6z"/></svg>Smile<span class="grad">Leads</span></a>
-      <div>© <span id="yr"></span> SmileLeads · Ads for dental clinics</div>
+      <a href="#top" class="logo" aria-label="SmileLeads, back to top"><svg aria-hidden="true"><use href="#tooth"/></svg><span>Smile<span class="grad">Leads</span></span></a>
+      <nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://www.facebook.com/smileleadsusa" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></nav>
+      <div>© <span id="yr"></span> SmileLeads · Advertising for dental clinics in the USA</div>
     </div>
-    <p class="disclaimer">* “Up to 1000% profit growth within 12 months” describes the maximum result we aim for, not a guaranteed result. Individual results vary by clinic, market, budget and other factors. Figures shown in the dashboard and calculator are illustrative.</p>
+    <p class="disclaimer" id="disclaimer">* “Up to 1000% profit growth within 12 months” is the highest result we aim for, not a guaranteed result. Individual results vary by clinic, market, ad budget, pricing and capacity. The appointment book and calculator figures are illustrations, not client data.</p>
   </div>
 </footer>
 
+<div class="mbar" id="mbar"><a href="#contact" class="btn btn-main">Book a free consultation</a></div>
+
 <script>
-// ===== Put the email address that should receive enquiries here =====
-const CONTACT_EMAIL = "smileleads@hotmail.com";
-// ====================================================================
-
-const $ = s => document.querySelector(s);
-$('#yr').textContent = new Date().getFullYear();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent = new Date().getFullYear();
 
-// nav
-addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 30), {passive:true});
-$('#burger').onclick = () => $('#links').classList.toggle('open');
-document.querySelectorAll('#links a').forEach(a => a.onclick = () => $('#links').classList.remove('open'));
+// nav border + mobile bar hides near the form
+addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 8), {passive:true});
+// mobile bar: hidden while the hero buttons or the form are on screen
+const seen = {hero:true, form:false};
+const bar = () => $('#mbar').classList.toggle('hide', seen.hero || seen.form);
+new IntersectionObserver(([e]) => { seen.form = e.isIntersecting; bar(); }, {rootMargin:'0px 0px -20% 0px'}).observe($('#contact'));
+new IntersectionObserver(([e]) => { seen.hero = e.isIntersecting; bar(); }).observe($('.actions'));
+bar();
 
-// cursor glow + card spotlight
-const glow = $('#glow');
-addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, {passive:true});
-document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
-  const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}));
+// mobile menu
+const burger = $('#burger'), menu = $('#menu');
+function setMenu(open) { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  $('#burgerIcon').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'); }
+burger.onclick = () => setMenu(!menu.classList.contains('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
+document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('#nav')) setMenu(false); });
 
-// dashboard tilt
-const dash = $('#dash');
-if (!reduce && matchMedia('(min-width:981px)').matches) {
-  dash.parentElement.addEventListener('pointermove', e => {
-    const r = dash.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    dash.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+// ---------- appointment book (illustration) ----------
+const days = ['Mon','Tue','Wed','Thu','Fri'], times = ['9:00','10:00','11:00','12:00','2:00','3:00','4:00'];
+const kinds = [['c-imp','Implant'],['c-ven','Veneers'],['c-whi','Whitening'],['c-ort','Aligners'],['c-chk','Check-up']];
+// fixed patterns so the illustration is the same every time
+const NOW  = [[0,1,4],[1,3,0],[2,0,4],[3,5,4],[4,2,2],[1,5,4],[3,1,4]];               // 7 visits
+const GOAL = [[0,0,0],[0,1,4],[0,2,1],[0,4,2],[0,5,0],[0,6,4],[1,0,1],[1,1,3],[1,3,0],[1,4,4],[1,5,4],[1,6,2],
+              [2,0,4],[2,1,0],[2,2,1],[2,3,4],[2,5,3],[2,6,1],[3,0,2],[3,1,4],[3,2,0],[3,4,1],[3,5,4],[3,6,3],
+              [4,0,0],[4,1,1],[4,2,2],[4,3,4],[4,4,3],[4,6,0]];                             // 30 visits
+const grid = $('#days'); grid.insertAdjacentHTML('beforeend', '<div></div>' + days.map(d => `<div class="dh">${d}</div>`).join(''));
+const cells = {};
+times.forEach((t, r) => {
+  grid.insertAdjacentHTML('beforeend', `<div class="t">${t}</div>`);
+  days.forEach((_, c) => { const el = document.createElement('div'); el.className = 'slot'; el.innerHTML = '<span></span>'; grid.appendChild(el); cells[c + '-' + r] = el; });
+});
+let timers = [];
+function showBook(pattern) {
+  timers.forEach(clearTimeout); timers = [];
+  const want = new Map(pattern.map(([c, r, k]) => [c + '-' + r, k]));
+  Object.entries(cells).forEach(([key, el]) => { if (!want.has(key)) el.className = 'slot'; });
+  [...want].forEach(([key, k], i) => {
+    const el = cells[key], [cls, name] = kinds[k];
+    const apply = () => { el.className = 'slot on ' + cls; el.firstChild.textContent = name; };
+    reduce ? apply() : timers.push(setTimeout(apply, i * 45));
   });
-  dash.parentElement.addEventListener('pointerleave', () => dash.style.transform = '');
+  const n = pattern.length, out = $('#bookCount');
+  if (reduce) { out.textContent = n; return; }
+  const from = +out.textContent || 0, t0 = performance.now();
+  (function tick(t) { const p = Math.min((t - t0) / (pattern.length * 45 + 200), 1); out.textContent = Math.round(from + (n - from) * p); if (p < 1) requestAnimationFrame(tick); })(t0);
 }
+function pick(goal) { $('#bGoal').setAttribute('aria-pressed', goal); $('#bNow').setAttribute('aria-pressed', !goal); showBook(goal ? GOAL : NOW); }
+$('#bNow').onclick = () => pick(false);
+$('#bGoal').onclick = () => pick(true);
+// one orchestrated moment: start on "Today", fill to the goal once the book is seen
+showBook(NOW);
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => pick(true), reduce ? 0 : 700); } }, {threshold:.5}).observe($('.book'));
 
-// count up
-function countTo(el, end, dur, suffix = '', prefix = '') {
-  if (reduce) { el.textContent = prefix + end + suffix; return; }
-  const t0 = performance.now();
-  (function tick(t) {
-    const p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 4)));
-    el.textContent = prefix + v + suffix;
-    if (p < 1) requestAnimationFrame(tick);
-  })(t0);
-}
-
-// reveal
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  if (e.target.contains($('#mega')) && !e.target.dataset.done) { e.target.dataset.done = 1; countTo($('#mega'), 1000, 2600, '%', '+'); }
-  io.unobserve(e.target);
-}), {threshold:.15});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-// hero KPIs
-setTimeout(() => { countTo($('#k1'), 148, 2000); countTo($('#k2'), 96, 2000); countTo($('#k3'), 1000, 2400, '%'); }, 500);
-
-// live chart
-const N = 24; let pts = Array.from({length:N}, (_, i) => 20 + i * 2.6 + Math.random() * 8);
-function drawChart() {
-  const max = Math.max(...pts) * 1.15, W = 400, H = 170;
-  const xy = pts.map((v, i) => [i / (N - 1) * W, H - v / max * H]);
-  let d = `M${xy[0][0]},${xy[0][1]}`;
-  for (let i = 1; i < xy.length; i++) { const [x0, y0] = xy[i-1], [x1, y1] = xy[i], cx = (x0 + x1) / 2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
-  $('#chartLine').setAttribute('d', d);
-  $('#chartArea').setAttribute('d', d + ` L${W},${H} L0,${H} Z`);
-  const last = xy[xy.length - 1]; $('#chartDot').setAttribute('cx', last[0] - 4); $('#chartDot').setAttribute('cy', last[1]);
-}
-drawChart();
-if (!reduce) setInterval(() => { pts.shift(); pts.push(pts[pts.length - 1] + 1 + Math.random() * 6); pts = pts.map(v => v * .985); drawChart(); }, 1400);
-
-// rotating toast
-const toasts = [['New booking: Implant','2 minutes ago · Google Ads'],['New booking: Veneers','5 minutes ago · Instagram'],['New booking: Whitening','just now · TikTok'],['New booking: Orthodontics','1 minute ago · Facebook'],['New booking: Check-up','just now · Google Maps']];
-let ti = 0;
-if (!reduce) setInterval(() => {
-  ti = (ti + 1) % toasts.length;
-  const a = $('#toastTxt'), b = $('#toastSub'); a.style.opacity = b.style.opacity = 0;
-  setTimeout(() => { a.textContent = toasts[ti][0]; b.textContent = toasts[ti][1]; a.style.opacity = b.style.opacity = 1; }, 400);
-}, 3200);
-
-// calculator
-const eur = n => '$' + Math.round(n).toLocaleString('en-US');
+// ---------- calculator ----------
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
 function calc() {
   const B = +$('#budget').value, V = +$('#value').value, C = +$('#cpl').value, R = +$('#conv').value / 100;
-  $('#vBudget').textContent = eur(B); $('#vValue').textContent = eur(V); $('#vCpl').textContent = eur(C); $('#vConv').textContent = Math.round(R * 100) + '%';
-  const leads = Math.floor(B / C), patients = Math.floor(leads * R), rev = patients * V, roi = B ? (rev - B) / B * 100 : 0;
-  $('#oLeads').textContent = leads.toLocaleString('en-US'); $('#oPatients').textContent = patients.toLocaleString('en-US');
-  $('#oRoi').textContent = Math.round(roi).toLocaleString('en-US') + '%'; $('#oRevenue').textContent = eur(rev);
+  $('#oBudget').textContent = usd(B); $('#oValue').textContent = usd(V); $('#tv').textContent = usd(V);
+  $('#oCpl').textContent = usd(C); $('#oConv').textContent = Math.round(R * 100) + '%';
+  const leads = Math.floor(B / C), pts = Math.floor(leads * R), rev = pts * V, roi = (rev - B) / B * 100;
+  $('#rLeads').textContent = leads.toLocaleString('en-US'); $('#rPatients').textContent = pts.toLocaleString('en-US');
+  $('#rRoi').textContent = Math.round(roi).toLocaleString('en-US') + '%'; $('#rRev').textContent = usd(rev);
+  ['budget','value','cpl','conv'].forEach(id => fill($('#' + id)));
 }
-['budget','value','cpl','conv'].forEach(id => $('#' + id).addEventListener('input', calc)); calc();
+['budget','value','cpl','conv'].forEach(id => $('#' + id).addEventListener('input', calc));
+$$('.stepper button').forEach(b => b.addEventListener('click', () => {
+  const r = $('#' + b.dataset.for); r.value = +r.value + (+b.dataset.d) * +r.step; calc();
+}));
+$$('#treat input').forEach(i => i.addEventListener('change', () => { $('#value').value = i.value; calc(); }));
+calc();
 
-// form → email
+// plan buttons preselect the plan in the form
+$$('[data-plan]').forEach(a => a.addEventListener('click', () => { $('#fPlan').value = a.dataset.plan; }));
+
+// ---------- form → email ----------
+const EMAIL = 'smileleads@hotmail.com';
+const rules = {fName:'Please enter your name.', fClinic:'Please enter your clinic name.', fPhone:'Please enter a phone number we can call.'};
+function check(id) {
+  const el = $('#' + id), bad = !el.value.trim() || (id === 'fPhone' && el.value.replace(/\D/g, '').length < 7);
+  el.setAttribute('aria-invalid', bad); $('#e' + id.slice(1)).textContent = bad ? (id === 'fPhone' && el.value.trim() ? 'Please check the phone number; it looks too short.' : rules[id]) : '';
+  return !bad;
+}
+Object.keys(rules).forEach(id => $('#' + id).addEventListener('blur', () => { if ($('#' + id).value) check(id); }));
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
-  const f = new FormData(e.target), msg = $('#formMsg');
-  const body = [...f.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
-  if (!CONTACT_EMAIL) { msg.textContent = 'Thank you! The form will be activated soon — please contact us directly in the meantime.'; return; }
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free consultation — ' + f.get('clinic'))}&body=${encodeURIComponent(body)}`;
-  msg.textContent = 'Thank you! Your email app is opening so you can send the request.';
+  const bad = Object.keys(rules).filter(id => !check(id));
+  if (bad.length) { $('#' + bad[0]).focus(); $('#formMsg').textContent = ''; return; }
+  const f = new FormData(e.target), L = {name:'Name', clinic:'Clinic', phone:'Phone', city:'City/State', plan:'Plan', budget:'Monthly ad budget', message:'Treatments'};
+  const body = [...f.entries()].map(([k, v]) => `${L[k]}: ${v || '-'}`).join('\n');
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Free consultation request: ' + f.get('clinic'))}&body=${encodeURIComponent(body)}`;
+  $('#formMsg').textContent = 'Your email app is opening with your request. Press send there to finish.';
 });
 </script>
 </body>
